@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Turf - Grok Clips, Art, Tunes</title>
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#111; color:#eee; }
+    header { text-align:center; padding:2em; background:#000; }
+    .upload { margin:2em auto; max-width:600px; text-align:center; }
+    input, button { margin:1em; padding:0.5em; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1em; padding:1em; }
+    .item { background:#222; padding:1em; border-radius:8px; text-align:center; }
+    .wallet { margin:2em; text-align:center; font-size:1.2em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Own Site - No X, No Bans</h1>
+  </header>
+  <div class="upload">
+    <h2>Upload Grok Vid, Drawing, Song</h2>
+    <input type="file" id="fileInput" accept="image/*,video/*,audio/*">
+    <button onclick="uploadFile()">Drop It</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+  <div class="wallet">
+    <p>Ethereum Wallet: <span id="walletAddr">Connect later...</span></p>
+    <button onclick="connectWallet()">Link Wallet</button>
+  </div>
+
+  <script>
+    function uploadFile() {
+      const file = document.getElementById('fileInput').files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const div = document.createElement('div');
+      div.className = 'item';
+      if (file.type.startsWith('image')) {
+        div.innerHTML = `<img src="${url}" alt="art" style="max-width:100%;">`;
+      } else if (file.type.startsWith('video')) {
+        div.innerHTML = `<video src="${url}" controls style="max-width:100%;"></video>`;
+      } else if (file.type.startsWith('audio')) {
+        div.innerHTML = `<audio src="${url}" controls></audio><p>${file.name}</p>`;
+      }
+      document.getElementById('gallery').appendChild(div);
+    }
+
+    async function connectWallet() {
+      if (window.ethereum) {
+        try {
+          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          document.getElementById('walletAddr').textContent = accounts[0];
+        } catch (e) {
+          alert('Wallet connect failed. Try MetaMask.');
+        }
+      } else {
+        alert('Install MetaMask or similar.');
+      }
+    }
+  </script>
+</body>
+</html>
